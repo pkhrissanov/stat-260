@@ -1,0 +1,53 @@
+---
+title: "labworksheet"
+format: html
+---
+
+library(tidyverse)
+hiv <- read.csv("HIVprev.csv", stringsAsFactors = FALSE)
+hiv <- select(hiv, Country, year, prevalence)
+head(hiv)
+tail(hiv)
+summary(hiv)
+
+
+#exercise 1
+
+ggplot(hiv, aes(year, prevalence, group = Country)) + geom_line()
+
+
+#exercise 2 
+ggplot(hiv, aes(year, prevalence, group = Country)) + geom_line(alpha = 0.1)
+#we are able to distinguish where there are concentrations. in this case, we can see that most counties have quite a low prevelance, which is why the bottom part of the graph is darker (lines are overlapping). When alpha is not set, we can not see where the prevelance is concentrated.
+
+
+#exercise 3
+cc <- c(
+"Botswana", "Central African Republic", "Congo", "Kenya", "Lesotho", "Malawi",
+"Namibia", "South Africa", "Swaziland", "Uganda", "Zambia", "Zimbabwe")
+hihiv <- filter(hiv, Country %in% cc)
+
+ggplot(hiv, aes(year, prevalence, group = Country)) + geom_line(aes(group = Country), alpha = 0.1) + geom_line(hihiv, mapping = aes(year, prevalence), color = "Red")
+
+
+#exercise 4
+
+ggplot(hiv, aes(year, prevalence)) + 
+geom_line(data = hiv,aes(group = Country), alpha = 0.3, color = "Grey") + 
+geom_line(data= hihiv, aes(group = Country), color = "Red", alpha = 0.3) + 
+geom_smooth(data = hiv, mapping = aes(year, prevalence), color = "Black") + 
+geom_smooth(data = hihiv, mapping = aes(year, prevalence), color = "Red")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
