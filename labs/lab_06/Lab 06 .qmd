@@ -1,0 +1,43 @@
+---
+title: "Stat 260 Lab 06: Midterm Recap"
+author: "Peter Khrissanov"
+format: html
+---
+
+
+
+```{r setup, include=FALSE, message=FALSE, echo=TRUE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+#| message: false
+
+## first load in the tidyverse packages
+library(tidyverse)
+```
+
+
+1. 
+```{r}
+data <- read.csv("canada_births.csv", header = TRUE, comment.char = "#")
+head(data, n = 5 )
+```
+
+
+2. 
+
+```{r}
+canada_births_tidy <- pivot_longer(data, cols = month_1 : month_12, names_to = "months", values_to = "births")
+canada_births_tidy 
+```
+
+
+3. 
+```{r}
+
+data <- canada_births_tidy |> mutate(months = parse_number(months))
+
+ggplot(data, aes(months, births, group = year)) + geom_line(color = 'red', alpha = 0.5) 
+```
+

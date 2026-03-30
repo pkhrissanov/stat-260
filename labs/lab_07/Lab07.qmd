@@ -1,0 +1,70 @@
+---
+title: "Lab07"
+author: "Peter Khrissanov 301611434"
+format: html
+---
+
+
+```{r}
+library(tidyverse)
+library(nycflights13)
+```
+
+Question 1
+```{r}
+
+airport_data <- nycflights13::airports
+flight_data <- nycflights13::flights
+airport_data <- airport_data |> select(faa, lon, lat)
+flight_data <- flight_data |>left_join(airport_data, by = c("dest" ="faa"))
+head(flight_data, n = 5)
+
+
+```
+Question 2 
+
+```{r}
+
+dup_flights <- flights |>
+  filter(!is.na(tailnum)) |>
+  count(year, month, day, flight, tailnum) |>
+  filter(n > 1)
+
+dup_flights
+
+
+result <- flights |>
+  semi_join(dup_flights,
+            by = c("year", "month", "day", "flight", "tailnum")) |>
+  select(carrier, flight, origin, dest)
+
+result
+
+
+```
+
+Question 3
+```{r}
+top_dep_delay <- flights |>
+  group_by(year, month, day) |>
+  summarize(total_delay = sum(dep_delay, na.rm = TRUE), .groups = "drop") |>
+  slice_max(total_delay, n = 3)
+
+top_dep_delay
+
+delay_stats <- flights |>
+  semi_join(top_dep_delay, by = c("year","month","day")) |>
+  group_by(year, month, day) |>
+  summarize(
+    median_delay = median(dep_delay, na.rm = TRUE),
+    third_quartile = quantile(dep_delay, 0.75, na.rm = TRUE),
+    max_delay = max(dep_delay, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+delay_stats
+
+
+
+```
+

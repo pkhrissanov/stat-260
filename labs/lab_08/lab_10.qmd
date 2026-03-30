@@ -1,0 +1,59 @@
+---
+title: "Lab 10"
+subtitle: "Due March 27, 5:00 PM PST"
+author: "Peter Khrissanov 301611434"
+format: html
+---
+
+```{r}
+library(tidyverse)
+library(nycflights13)
+library(stringr)
+```
+
+
+Modify this template file to create your submission.
+
+# Problem 1a
+
+
+```{r}
+## write your answer here
+data <- nycflights13::flights
+data |> mutate(tail_len = str_length(tailnum)) |>
+  group_by(carrier) |>
+  drop_na() |>
+  summarize(mean = mean(tail_len), sd = sd(tail_len)) |> 
+  filter(mean < 6)
+
+```
+
+## Problem 1b
+
+
+```{r}
+## write answer here
+data |> mutate(carr_id = str_c(carrier, tailnum, sep = "_")) |> 
+  reframe(carrier, tailnum, carr_id)
+
+
+
+```
+
+
+## Problem 1c
+
+
+
+```{r}
+
+planes <- nycflights13::planes
+
+models <- str_extract(planes$model, "^A\\d{3}")
+models <- models[!is.na(models)]
+models
+
+```
+
+
+

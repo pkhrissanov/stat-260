@@ -1,0 +1,67 @@
+---
+title: "Lab 10"
+subtitle: "Due March 27, 5:00 PM PST"
+author: "Peter Khrissanov 301611434"
+format: html
+---
+
+```{r}
+library(tidyverse)
+```
+
+
+# Problem 1
+
+
+```{r}
+ex_data <- read.csv("~/stat-260/stat260/labs/lab_10/Lab10Data/exper1.csv")
+names(ex_data)[2] <- "experiment1"
+
+
+```
+
+## Problem 2
+
+
+```{r}
+read_ex <- function(dfiles, number){
+  data <- read.csv(paste0("~/stat-260/stat260/labs/lab_10/Lab10Data/", dfiles))
+  names(data)[2] <- paste0("experiment", number)
+  head(data, n = 10)
+  
+}
+read_ex("exper1.csv", 1)
+
+
+```
+
+
+## Problem 3
+
+
+
+```{r}
+data2 <- read_ex("exper2.csv", 2)
+head(left_join(ex_data,data2, by = "ID"), n = 10)
+```
+
+## Problem 4
+```{r}
+read_ex_data <- function(folder_name){
+  
+  files <- list.files(folder_name)
+  
+  ex_data <- read_ex(files[1], 1)
+  
+  for(i in 2:length(files)){
+    temp_data <- read_ex(files[i], i)
+    ex_data <- left_join(ex_data, temp_data, by = "ID")
+  }
+  
+  ex_data
+}
+
+head(read_ex_data("Lab10Data"), n = 10)
+```
+
+
