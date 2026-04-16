@@ -1,0 +1,141 @@
+---
+title: "week7practiceproblems "
+format: html
+---
+
+
+```{r}
+library(tidyverse)
+library(stringr)
+```
+
+
+
+exercise 1
+```{r}
+
+demog <- c("new_sp_f014", "new_sp_m1524", "new_sp_mu")
+str_extract_all(demog, "[fm][0-9")
+
+
+
+
+
+
+
+
+```
+
+
+
+EXERCISE 2
+```{r}
+
+
+demog <- c("new_sp_f014", "new_sp_m1524", "new_sp_mu")
+
+string <- str_extract(demog, "....$") 
+str_c(string, collapse = "+")
+
+
+
+```
+
+exercise 3
+
+```{r}
+exstring <- c("$55.30", "$22.43")
+
+
+str_replace(exstring, "\\.", ",")
+
+```
+
+
+
+```{r}
+str_detect(string,".{3}")
+
+words <- c(
+  "red", "bed", "led", "fed",        # should match ✅
+  "need", "feed", "seed", "speed",   # should NOT match ❌ (end in eed)
+  "ted", "wed", "med",               # should match ✅
+  "ed",                              # edge case (decide based on your rule)
+  "bored", "tired",                  # should match ✅
+  "agreed", "freed",                 # should NOT match ❌
+  "edited", "credited",              # should match ✅ (ends in "ted")
+  "breed", "bleed",                  # should NOT match ❌
+  "abcded",                          # should match ✅
+  "eeed",                            # should NOT match ❌
+  "deed",                            # should NOT match ❌
+  "sped", "sled"                     # should match ✅
+)
+str_detect(words,"[^e]ed$")
+
+
+```
+
+
+
+
+
+```{r}
+library(tidyverse)
+library(nycflights13)
+
+
+
+flights <- flights |> mutate("tail_len" = str_length(tailnum))
+
+flights |> group_by(carrier) |> 
+  drop_na() |> 
+  summarise("mean"= mean(tail_len), "standard_dev" = sd(tail_len))
+
+# 2 carriers
+
+
+flights |> mutate("carr_id" = str_c(carrier, tailnum, sep = "_."))
+
+
+dim(planes)
+
+
+numbers <- na.omit(str_extract(planes$model, "^A[0-9]{3}"))
+numbers
+
+
+
+
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

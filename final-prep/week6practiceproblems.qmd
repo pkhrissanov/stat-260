@@ -1,0 +1,85 @@
+---
+title: "week6practiceproblems"
+format: html
+---
+
+```{r}
+library(tidyverse)
+library(nycflights13)
+# Example from http://www.itl.nist.gov/div897/ctg/dm/sql_examples.htm
+station <- read_csv("week6data/station.csv", col_types = cols(ID = col_integer()))
+stats <- read_csv("week6data/stats.csv", col_types = cols(ID = col_integer()))
+# The above path should be to where the file is located on your machine
+
+
+
+#exercise 2
+
+flights |> select(year, month, day, flight, tailnum) |>
+  mutate("key" = row_number())
+
+
+stats
+stats |> left_join(station)
+
+
+
+flights2 <- flights |>
+  select(year:day, hour, origin, dest, tailnum, carrier)
+flights2
+
+
+
+flights2 |> left_join(planes, by = "tailnum")
+
+```
+
+
+```{r}
+
+stats <- stats |> rename("Station" = ID)
+
+stats |> left_join(station, by = c("Station" = "ID"))
+
+
+
+
+
+
+```
+
+
+
+
+```{r}
+
+top_dep_delay <- flights |> group_by(year, month, day) |>
+  summarize("dep_delay1" = sum(dep_delay, na.rm = TRUE) ) |>
+  arrange(desc(dep_delay1)) |>
+  slice_head(n = 3)
+
+top_dep_delay
+
+flights_new <- flights |> semi_join(top_dep_delay, by = c("year", 
+                                                          "month",
+                                                          "day"))
+
+flights_new |> distinct(year, month, day)
+flights_new
+flights
+is.(flights_new, flights)
+
+
+
+```
+
+
+need to come back to semi join, not fully understanding it......
+
+
+
+
+
+
+
+
